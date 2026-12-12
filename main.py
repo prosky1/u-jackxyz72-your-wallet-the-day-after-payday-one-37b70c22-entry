@@ -1,29 +1,17 @@
 import os
 
 LINE = (
-    "At 12:04 a.m. I had $1,860 and a personality; by lunch rent took "
-    "$1,100, the wedding envelope $250, and the $74 shoes I called an "
-    "investment are squeaking. I'm a receipt with pockets."
+    "Payday I was a bank. By Saturday I'm a museum: one $50 bill you won't break, "
+    "three loyalty cards, and the receipt from dinner where you paid for everyone "
+    "to prove you're fine."
 )
 
 
-def validate(text):
-    if not text.strip():
-        raise ValueError("entry must not be blank")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be one line")
-    if not 1 <= len(text) <= 200:
-        raise ValueError(f"entry length {len(text)} outside 1..200")
-    text.encode("utf-8")
-    return text
-
-
 def main():
-    text = validate(LINE)
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
-        f.write(text)
+    assert 1 <= len(LINE) <= 200
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
